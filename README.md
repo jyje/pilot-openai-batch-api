@@ -15,7 +15,8 @@ Preview three Kubernetes events as JSONL. Submit once and reuse the printed ID t
 ```sh
 cd src
 python3.12 main.py
-python3.12 -m unittest -v
+uv sync --extra notebook
+uv run pytest -q
 ```
 
 ## Live API run
@@ -29,3 +30,15 @@ uv run main.py --status BATCH_ID
 ```
 
 [Experiment notes (KO)](docs/00-research-plan.md) · [OpenAI Batch API](https://developers.openai.com/api/docs/guides/batch)
+
+<!-- case -->
+## Batch triage of Kubernetes events
+
+[Run in Jupyter](src/notebooks/01-triage.ipynb) · [Python](src/case01_triage/main.py) · [CI](https://github.com/jyje/pilot-openai-batch-api/actions/workflows/ci.yml)
+
+```sh
+# From src/
+uv run --extra notebook jupyter lab notebooks/01-triage.ipynb
+```
+
+Offline examples use fixtures. Set OPENAI_API_KEY before starting Jupyter and switch LIVE to True for billable requests. Keep credentials out of cells.

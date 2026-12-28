@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import Mock
-import main
+
+from case01_triage import main
 
 
 class BatchTest(unittest.TestCase):
