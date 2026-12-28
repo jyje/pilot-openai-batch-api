@@ -1,0 +1,4 @@
+- [01 Kubernetes 장애별 첫 점검](../src/notebooks/01-triage.ipynb) · [Python](../src/case01_triage/sample.py)
+- [02 CI 실패 로그 라우팅](../src/notebooks/02-ci.ipynb) · [Python](../src/case02_ci/sample.py)
+- [03 커밋에서 한국어 릴리스 노트 생성](../src/notebooks/03-release.ipynb) · [Python](../src/case03_release/sample.py)
+- [04 지원 티켓에서 서비스와 증상 추출](../src/notebooks/04-tickets.ipynb) · [Python](../src/case04_tickets/sample.py)

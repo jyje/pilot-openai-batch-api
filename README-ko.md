@@ -8,37 +8,37 @@
 
 </div>
 
-Kubernetes 이벤트 3건을 JSONL로 미리 봅니다. 한 번만 제출하고 출력된 ID로 상태와 결과를 조회하세요.
+## 실제 사용 사례
 
-## 오프라인 미리보기와 테스트
+- [01 Kubernetes 장애별 첫 점검](src/notebooks/01-triage.ipynb) · [Python](src/case01_triage/sample.py)
+- [02 CI 실패 로그 라우팅](src/notebooks/02-ci.ipynb) · [Python](src/case02_ci/sample.py)
+- [03 커밋에서 한국어 릴리스 노트 생성](src/notebooks/03-release.ipynb) · [Python](src/case03_release/sample.py)
+- [04 지원 티켓에서 서비스와 증상 추출](src/notebooks/04-tickets.ipynb) · [Python](src/case04_tickets/sample.py)
 
-```sh
+모든 노트북이 공통 [Python 실행 코드](src/report.py)를 사용합니다. 모의 응답으로 먼저 실행하고 실제 API 응답과 비교하세요.
+
+```bash
 cd src
-python3.12 main.py
 uv sync --extra notebook
 uv run pytest -q
+uv run python report.py 2
+uv run --extra notebook jupyter lab notebooks
 ```
 
-## 실제 API 실행
+## [Live notebooks](https://github.com/jyje/pilot-openai-batch-api/actions/workflows/live.yml)
 
-uv를 설치하고 환경 변수 `OPENAI_API_KEY`를 설정하세요. 실제 요청에는 비용이 발생합니다. 모델은 `OPENAI_MODEL`로 변경할 수 있습니다.
+1. 저장소 Actions Secret `OPENAI_API_KEY`를 교체하세요. 키를 셀이나 실행 입력에 붙여 넣지 마세요.
+2. Run workflow에서 main과 사례 번호를 선택하세요. preview는 무료이고 `submit`는 과금됩니다.
+3. result 아티팩트의 노트북에서 batch_id를 복사한 후 같은 사례로 collect를 실행하세요. 완료 전에는 collect만 반복하세요. submit을 재실행하면 새 작업이 생성됩니다.
 
-```sh
-uv run main.py --submit
-# Replace BATCH_ID with the returned ID
-uv run main.py --status BATCH_ID
+실행된 노트북은 Actions 아티팩트로 14일간 보관됩니다. 공개 저장소이므로 공개 가능한 합성 데이터만 사용하세요. publish를 선택하면 완료된 유료 결과를 별도 results 브랜치에 게시합니다. 기본 CI는 키가 없어도 실행됩니다.
+
+```bash
+# Billable CLI example from src/
+uv run python report.py 2 --mode submit
+uv run python report.py 2 --mode collect --batch-id batch_REPLACE
 ```
 
-[실험 기록](docs/00-research-plan.md) · [OpenAI Batch API](https://developers.openai.com/api/docs/guides/batch)
+gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 · 30m write 0.125 · output 0.50 · Batch × 0.5
 
-<!-- case -->
-## Kubernetes 장애 이벤트 일괄 분류
-
-[주피터에서 실행](src/notebooks/01-triage.ipynb) · [Python](src/case01_triage/main.py) · [CI](https://github.com/jyje/pilot-openai-batch-api/actions/workflows/ci.yml)
-
-```sh
-# From src/
-uv run --extra notebook jupyter lab notebooks/01-triage.ipynb
-```
-
-기본값은 모의 응답입니다. 실제 호출은 OPENAI_API_KEY를 환경 변수로 설정한 뒤 LIVE를 True로 바꾸세요. 노트북 실행 결과에 키를 저장하지 마세요.
+[Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · 토큰 사용량 기반 추정치이며 실제 청구액과 차이가 날 수 있습니다.

@@ -17,7 +17,8 @@ def build(model):
             "body": {
                 "model": model,
                 "input": f"Suggest one Kubernetes check for {event}.",
-                "max_output_tokens": 128,
+                "reasoning": {"effort": "none"},
+                "max_output_tokens": 512,
             },
         }
 
@@ -55,9 +56,7 @@ if __name__ == "__main__":
     group.add_argument("--submit", action="store_true")
     group.add_argument("--status", metavar="BATCH_ID")
     args = parser.parse_args()
-    data = "".join(
-        json.dumps(row) + "\n" for row in build(os.getenv("OPENAI_MODEL", "gpt-4.1-mini"))
-    )
+    data = "".join(json.dumps(row) + "\n" for row in build(os.getenv("OPENAI_MODEL", "gpt-6-luna")))
     if args.submit or args.status:
         from openai import OpenAI
 
