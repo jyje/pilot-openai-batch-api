@@ -48,3 +48,5 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 [GitHub Actions](https://github.com/jyje/pilot-openai-batch-api/actions/workflows/live-verification.yml)에서 4개 사례를 실제 OpenAI API로 실행합니다. 실행 요약의 영구 보고서에서 전체 입력, 실제 응답, reasoning 요약 제공 여부, 판정 기준을 확인할 수 있습니다.
 
 이전 실행은 [01번 오프라인 미리보기](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52410123397)을 다뤘습니다. 전체 워크플로에서는 모든 사례를 같은 기록 형식으로 다시 실행합니다. [검증 방법](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
+
+새 추론을 제출하려면 `batch_id`를 비워 둔 채 실행합니다. 오래 걸리는 Batch를 이어서 확인하거나 완료된 응답을 다시 판정하려면 해당 `batch_id`를 지정합니다. 결과를 회수하기 전에 보관된 모든 요청이 현재 공개 예제와 일치하는지 비교합니다.

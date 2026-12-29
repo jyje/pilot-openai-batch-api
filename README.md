@@ -44,3 +44,5 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 [GitHub Actions](https://github.com/jyje/pilot-openai-batch-api/actions/workflows/live-verification.yml) runs all 4 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
 
 The earlier run covered [case 01 preview](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52410123397). The full workflow repeats every case with the same evidence format. [Verification method](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
+
+Run the workflow with no `batch_id` to submit fresh inference. To continue after a long-running Batch or re-evaluate completed results, pass its `batch_id`. The workflow compares all archived requests to the current public fixtures before collecting the results.

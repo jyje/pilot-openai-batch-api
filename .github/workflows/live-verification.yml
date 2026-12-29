@@ -2,18 +2,21 @@ name: Full live verification
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: [.github/workflows/live-verification.yml]
+    inputs:
+      batch_id:
+        description: Existing public verification Batch ID to collect and verify
+        type: string
+        required: false
 
 jobs:
   live:
     if: github.ref == 'refs/heads/main'
     permissions:
       contents: write
-    uses: jyje/pilot-openai-llm/.github/workflows/verify-pilot.yml@df7149e2062050b07c46ba2471f8fd2b1b76fbc3
+    uses: jyje/pilot-openai-llm/.github/workflows/verify-pilot.yml@184d37fa271961ee498e42bbcba18c9eedc8ac0a
     with:
       suite: batch-api
-      harness_ref: df7149e2062050b07c46ba2471f8fd2b1b76fbc3
+      harness_ref: 184d37fa271961ee498e42bbcba18c9eedc8ac0a
+      batch_id: ${{ inputs.batch_id }}
     secrets:
       openai_api_key: ${{ secrets.OPENAI_API_KEY }}
