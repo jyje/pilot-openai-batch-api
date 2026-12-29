@@ -46,3 +46,18 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 The earlier run covered [case 01 preview](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52410123397). The full workflow repeats every case with the same evidence format. [Verification method](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
 
 Run the workflow with no `batch_id` to submit fresh inference. To continue after a long-running Batch or re-evaluate completed results, pass its `batch_id`. The workflow compares all archived requests to the current public fixtures before collecting the results.
+
+### Results from the live Batch
+
+[Case-by-case evidence](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1) includes all 12 requests and responses. The examples below quote the original inputs or identify the changing input after the fixed instruction.
+
+| Case | Sample input | Actual output | Why it passed |
+|---|---|---|---|
+| 01 Incident checks | `ImagePullBackOff` | Run `kubectl describe pod <pod-name> -n <namespace>` and check the **Events** section for the image-pull error. This is read-only. | The answer gives a read-only diagnostic for the image pull failure. |
+| 02 CI routing | `pytest assertion failed` | `quality` | Matches the expected team label exactly. |
+| 03 Release notes | `feat: add CSV export` | CSV 내보내기 기능을 추가했습니다. | A single Korean line that preserves the CSV export change. |
+| 04 Ticket extraction | `checkout returns 503 after deploy` | `{"service":"checkout","symptom":"Returns 503 after deploy"}` | The JSON contains the two expected fields and preserves the status code. |
+
+**Failed judgment.** For `search indexing is delayed`, the model returned `{"service":"Search","symptom":"Indexing is delayed"}`. The first CI run rejected `Search` because it expected lowercase `search`. The input-matched collection passed with a case-insensitive service criterion and the exact same response. [Original failed judgment](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52426962147-1#case-04)
+
+A separate fresh Batch reached the CI collection cutoff with **0 of 12 responses collected**. That run records a collection failure with no model output to grade. [Fresh Batch run](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52427635560-1)

@@ -50,3 +50,18 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 이전 실행은 [01번 오프라인 미리보기](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52410123397)을 다뤘습니다. 전체 워크플로에서는 모든 사례를 같은 기록 형식으로 다시 실행합니다. [검증 방법](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
 
 새 추론을 제출하려면 `batch_id`를 비워 둔 채 실행합니다. 오래 걸리는 Batch를 이어서 확인하거나 완료된 응답을 다시 판정하려면 해당 `batch_id`를 지정합니다. 결과를 회수하기 전에 보관된 모든 요청이 현재 공개 예제와 일치하는지 비교합니다.
+
+### 실제 Batch 결과 인용
+
+[사례별 공개 기록](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1)에서 요청과 응답 12건을 확인할 수 있습니다. 표에는 원본 입력에서 공통 지시문을 제외한 사례별 입력을 인용했습니다.
+
+| 사례 | 예제 입력 | 실제 응답 | 통과 근거 |
+|---|---|---|---|
+| 01 장애 1차 점검 | `ImagePullBackOff` | Run `kubectl describe pod <pod-name> -n <namespace>` and check the **Events** section for the image-pull error. This is read-only. | 이미지 가져오기 실패를 읽기 전용으로 점검합니다. |
+| 02 CI 실패 라우팅 | `pytest assertion failed` | `quality` | 기대한 담당 팀 값과 일치했습니다. |
+| 03 릴리스 노트 | `feat: add CSV export` | CSV 내보내기 기능을 추가했습니다. | 변경 내용을 보존한 한국어 한 줄입니다. |
+| 04 티켓 정보 추출 | `checkout returns 503 after deploy` | `{"service":"checkout","symptom":"Returns 503 after deploy"}` | 기대한 JSON 필드 2개와 상태 코드가 들어 있습니다. |
+
+**실패한 판정.** `search indexing is delayed`에 모델은 `{"service":"Search","symptom":"Indexing is delayed"}`를 반환했습니다. 최초 CI는 `search` 소문자만 허용해 실패했습니다. 보관된 입력을 대조한 뒤, 같은 실제 응답에 서비스 식별자의 대소문자를 무시하는 기준을 적용해 통과했습니다. [최초 실패 기록](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52426962147-1#case-04)
+
+별도 Batch는 CI 수집 제한 시간까지 **응답 12건 중 0건을 회수**했습니다. 해당 실행은 채점할 모델 출력이 없는 수집 실패로 기록됐습니다. [별도 Batch 실행](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52427635560-1)
