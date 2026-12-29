@@ -10,10 +10,10 @@
 
 ## Sample notebooks
 
-- [01 Kubernetes 장애별 첫 점검](src/notebooks/01-triage.ipynb) · [Python](src/case01_triage/sample.py)
-- [02 CI 실패 로그 라우팅](src/notebooks/02-ci.ipynb) · [Python](src/case02_ci/sample.py)
-- [03 커밋에서 한국어 릴리스 노트 생성](src/notebooks/03-release.ipynb) · [Python](src/case03_release/sample.py)
-- [04 지원 티켓에서 서비스와 증상 추출](src/notebooks/04-tickets.ipynb) · [Python](src/case04_tickets/sample.py)
+- [01 Initial checks for Kubernetes incidents](src/notebooks/01-triage.ipynb) · [Python](src/case01_triage/sample.py)
+- [02 Route CI failure logs](src/notebooks/02-ci.ipynb) · [Python](src/case02_ci/sample.py)
+- [03 Generate Korean release notes from commits](src/notebooks/03-release.ipynb) · [Python](src/case03_release/sample.py)
+- [04 Extract services and symptoms from support tickets](src/notebooks/04-tickets.ipynb) · [Python](src/case04_tickets/sample.py)
 
 Every notebook uses the same [Python runner](src/report.py). Offline fixtures demonstrate the workflow. Only live calls measure model performance.
 
@@ -38,3 +38,9 @@ uv run python report.py 2 --mode collect --batch-id batch_REPLACE
 gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 · 30m write 0.125 · output 0.50 · Batch × 0.5
 
 [Pricing](https://developers.openai.com/api/docs/pricing) · 2026-12-29 · Estimated from reported usage. Actual charges may differ.
+
+## Full live verification
+
+[GitHub Actions](https://github.com/jyje/pilot-openai-batch-api/actions/workflows/live-verification.yml) runs all 4 cases against the live OpenAI API. Each run summary links to a permanent public report with the complete input, observed response, reasoning-summary availability, and acceptance criteria.
+
+The earlier run covered [case 01 preview](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52410123397). The full workflow repeats every case with the same evidence format. [Verification method](https://github.com/jyje/pilot-openai-llm/tree/main/verification)
