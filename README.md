@@ -49,7 +49,9 @@ Run the workflow with no `batch_id` to submit fresh inference. To continue after
 
 ### Results from the live Batch
 
-[Case-by-case evidence](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1) includes all 12 requests and responses. The examples below quote the original inputs or identify the changing input after the fixed instruction.
+The latest recovery run collected all 12 responses and passed all four scenarios. [Latest successful CI](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) · [Latest public report](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1)
+
+The table quotes the [earlier successful report](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1), which includes all 12 requests and responses from that run.
 
 | Case | Sample input | Actual output | Why it passed |
 |---|---|---|---|

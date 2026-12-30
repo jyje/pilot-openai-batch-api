@@ -53,7 +53,9 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 
 ### 실제 Batch 결과 인용
 
-[사례별 공개 기록](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1)에서 요청과 응답 12건을 확인할 수 있습니다. 표에는 원본 입력에서 공통 지시문을 제외한 사례별 입력을 인용했습니다.
+최신 재수집 실행에서 응답 12건을 모두 회수했고, 4개 사례가 모두 통과했습니다. [최신 성공 CI](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) · [최신 공개 보고서](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1)
+
+표에는 [이전 성공 보고서](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1)의 결과를 인용했습니다. 인용한 실행의 요청과 응답 12건은 해당 보고서에서 확인할 수 있습니다.
 
 | 사례 | 예제 입력 | 실제 응답 | 통과 근거 |
 |---|---|---|---|
