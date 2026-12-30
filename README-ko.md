@@ -65,3 +65,5 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 **실패한 판정.** `search indexing is delayed`에 모델은 `{"service":"Search","symptom":"Indexing is delayed"}`를 반환했습니다. 최초 CI는 `search` 소문자만 허용해 실패했습니다. 보관된 입력을 대조한 뒤, 같은 실제 응답에 서비스 식별자의 대소문자를 무시하는 기준을 적용해 통과했습니다. [최초 실패 기록](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52426962147-1#case-04)
 
 별도 Batch는 CI 수집 제한 시간까지 **응답 12건 중 0건을 회수**했습니다. 해당 실행은 채점할 모델 출력이 없는 수집 실패로 기록됐습니다. [별도 Batch 실행](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52427635560-1)
+
+이후 같은 Batch의 요청 12건이 모두 완료됐고, 재수집 CI에서 **4개 사례 전부** 통과했습니다. OOMKilled 응답은 `kubectl describe pod <pod-name> -n <namespace>`를 실행해 `Reason: OOMKilled`를 확인하라고 제안했습니다. 수정된 기준은 이 읽기 전용 종료 원인 확인을 인정합니다. [재수집 CI 검증 기록](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1#case-01)
