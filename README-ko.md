@@ -2,9 +2,18 @@
 
 # 🚀 OpenAI Batch API
 
-![Python](https://img.shields.io/badge/Python-3.12-blue) ![uv](https://img.shields.io/badge/uv-project-purple)
+장애 점검, CI 라우팅, 릴리스 노트, 티켓 추출을 비동기 배치 추론으로 검증합니다.
 
-[English](README.md) · [한국어](README-ko.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
+[![OpenAI model](https://img.shields.io/badge/OpenAI-gpt--6--luna-10A37F)](https://developers.openai.com/api/docs/models/gpt-6-luna)
+[![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-F37626)](https://jupyter.org/)
+[![uv](https://img.shields.io/badge/Dependencies-uv-6B4FBB)](https://docs.astral.sh/uv/)
+
+[English](README.md) · [한국어](README-ko.md) · [예제 노트북](#실제-사용-사례) · [전체 검증](#전체-실제-api-검증) · [공개 인덱스](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
+
+<!-- verification:latest:start -->
+**4/4** 사례 통과 · [최신 성공 CI](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) · [공개 보고서](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1)
+<!-- verification:latest:end -->
 
 </div>
 
@@ -52,8 +61,6 @@ gpt-6-luna · short context, USD / 1M tokens · input 0.10 · cache read 0.01 ·
 새 추론을 제출하려면 `batch_id`를 비워 둔 채 실행합니다. 오래 걸리는 Batch를 이어서 확인하거나 완료된 응답을 다시 판정하려면 해당 `batch_id`를 지정합니다. 결과를 회수하기 전에 보관된 모든 요청이 현재 공개 예제와 일치하는지 비교합니다.
 
 ### 실제 Batch 결과 인용
-
-최신 재수집 실행에서 응답 12건을 모두 회수했고, 4개 사례가 모두 통과했습니다. [최신 성공 CI](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) · [최신 공개 보고서](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1)
 
 표에는 [이전 성공 보고서](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1)의 결과를 인용했습니다. 인용한 실행의 요청과 응답 12건은 해당 보고서에서 확인할 수 있습니다.
 

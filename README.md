@@ -2,9 +2,18 @@
 
 # 🚀 OpenAI Batch API
 
-![Python](https://img.shields.io/badge/Python-3.12-blue) ![uv](https://img.shields.io/badge/uv-project-purple)
+Run asynchronous inference for incident triage, CI routing, release notes, and ticket extraction.
 
-[English](README.md) · [한국어](README-ko.md)
+[![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB)](https://www.python.org/)
+[![OpenAI model](https://img.shields.io/badge/OpenAI-gpt--6--luna-10A37F)](https://developers.openai.com/api/docs/models/gpt-6-luna)
+[![Jupyter](https://img.shields.io/badge/Notebooks-Jupyter-F37626)](https://jupyter.org/)
+[![uv](https://img.shields.io/badge/Dependencies-uv-6B4FBB)](https://docs.astral.sh/uv/)
+
+[English](README.md) · [한국어](README-ko.md) · [Notebooks](#sample-notebooks) · [Full verification](#full-live-verification) · [Public index](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
+
+<!-- verification:latest:start -->
+**4/4** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) · [Public report](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1)
+<!-- verification:latest:end -->
 
 </div>
 
@@ -48,8 +57,6 @@ The earlier run covered [case 01 preview](https://github.com/jyje/pilot-openai-b
 Run the workflow with no `batch_id` to submit fresh inference. To continue after a long-running Batch or re-evaluate completed results, pass its `batch_id`. The workflow compares all archived requests to the current public fixtures before collecting the results.
 
 ### Results from the live Batch
-
-The latest recovery run collected all 12 responses and passed all four scenarios. [Latest successful CI](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) · [Latest public report](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1)
 
 The table quotes the [earlier successful report](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52428555884-1), which includes all 12 requests and responses from that run.
 
