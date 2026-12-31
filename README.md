@@ -12,7 +12,7 @@ Run asynchronous inference for incident triage, CI routing, release notes, and t
 [English](README.md) · [한국어](README-ko.md) · [Notebooks](#sample-notebooks) · [Full verification](#full-live-verification) · [Public index](https://github.com/jyje/pilot-openai-llm/blob/main/verification/README.md#published-verification-index)
 
 <!-- verification:latest:start -->
-**4/4** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52725049396) · [Public report](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52725049396-1)
+**4/4** scenarios passed · [Latest successful CI](https://github.com/jyje/pilot-openai-batch-api/actions/runs/52930897554/attempts/1) · [Public report](https://github.com/jyje/pilot-openai-batch-api/tree/verification/52930897554-1)
 <!-- verification:latest:end -->
 
 </div>
